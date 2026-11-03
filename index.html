@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Calculadora de AEM</title>
-<meta name="theme-color" content="#c3b4ee">
+<meta name="theme-color" content="#cf2b2b">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -14,12 +14,13 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&family=Nunito:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
 :root{
-  --bg:#f7f4fb; --surface:#ffffff; --surface-2:#f1ecf9; --surface-3:#e9e3f5;
-  --border:#e8e1f3; --fg:#53496b; --muted:#938cab;
-  --accent:#c3b4ee; --accent-ink:#4a3c84; --accent-soft:#efeafb;
-  --mint:#aee3cf; --mint-ink:#2f7a5f; --pink:#f3b9d6; --pink-ink:#9c3e6e;
-  --amber:#e7b64d; --amber-ink:#8a6410; --amber-soft:#fbf1da;
-  --danger:#e38a9c; --danger-ink:#9c3650;
+  --bg:#f5f5f6; --surface:#ffffff; --surface-2:#eef0f2; --surface-3:#e2e4e8;
+  --border:#e1e3e7; --fg:#20242a; --muted:#656a73;
+  --accent:#cf2b2b; --accent-ink:#8c1414; --accent-soft:#fbe7e7;
+  --mint:#eceef1; --mint-ink:#434852; --pink:#f6d3d3; --pink-ink:#8c1414;
+  --amber:#b8862b; --amber-ink:#7a5410; --amber-soft:#f7edd8;
+  --danger:#c0392b; --danger-ink:#7e1f16;
+  --steel:#5b6572; --steel-ink:#39414d; --steel-soft:#e5e8ec;
   --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
   --sans:"Nunito",system-ui,sans-serif;
   --disp:"Quicksand",var(--sans);
@@ -63,10 +64,10 @@ input::placeholder{color:#b7afca}
   padding:12px 20px;cursor:pointer;transition:filter .14s,transform .05s}
 .btn:hover{filter:brightness(1.04)}
 .btn:active{transform:translateY(1px)}
-.btn-primary{background:var(--accent);color:var(--accent-ink)}
+.btn-primary{background:var(--accent);color:#fff}
 .btn-ghost{background:var(--surface-2);color:var(--fg)}
-.btn-mint{background:var(--mint);color:var(--mint-ink)}
-.btn-pink{background:var(--pink);color:var(--pink-ink);width:100%;justify-content:center;margin-top:14px;
+.btn-mint{background:var(--accent-soft);color:var(--accent-ink)}
+.btn-pink{background:var(--accent);color:#fff;width:100%;justify-content:center;margin-top:14px;
   display:flex;align-items:center;gap:8px}
 .scan-row{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
 .scan-row .btn{flex:1;min-width:140px;margin-top:0}
@@ -107,21 +108,21 @@ input::placeholder{color:#b7afca}
 #scene{width:100%;height:420px;display:block}
 @media (max-width:640px){#scene{height:320px}}
 .scene-hint{position:absolute;left:14px;bottom:11px;color:#9a8fc0;font-size:11.5px;font-family:var(--mono);pointer-events:none}
-.toast{position:absolute;left:50%;top:14px;transform:translateX(-50%);background:rgba(74,60,132,.92);color:#fff;
+.toast{position:absolute;left:50%;top:14px;transform:translateX(-50%);background:rgba(140,20,20,.93);color:#fff;
   font-family:var(--disp);font-weight:600;font-size:13px;padding:8px 15px;border-radius:12px;opacity:0;transition:opacity .2s;pointer-events:none;white-space:nowrap;max-width:90%;text-align:center}
 .toast.show{opacity:1}
 .scene-tools{position:absolute;right:11px;top:11px;display:flex;gap:7px;align-items:center}
 .scene-tools .chip{font-family:var(--disp);font-weight:600;font-size:12.5px;color:var(--accent-ink);
   background:rgba(255,255,255,.82);border-radius:11px;padding:7px 11px;cursor:pointer;display:flex;align-items:center;gap:7px;user-select:none}
-.scene-tools .chip input{width:auto;background:none;box-shadow:none;accent-color:var(--pink);margin:0}
+.scene-tools .chip input{width:auto;background:none;box-shadow:none;accent-color:var(--accent);margin:0}
 
 .rhead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:18px 0 0;flex-wrap:wrap}
 .total{display:flex;align-items:baseline;gap:11px;flex-wrap:wrap}
 .total .big{font-family:var(--disp);font-size:40px;font-weight:700;color:var(--pink-ink);line-height:1}
 .total .lbl{font-size:13.5px;color:var(--muted)}
 .pills{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}
-.pill{font-family:var(--mono);font-size:13.5px;background:var(--mint);color:var(--mint-ink);padding:5px 11px;border-radius:10px}
-.pill.max{background:#dbe7f8;color:#3f5f9e}
+.pill{font-family:var(--mono);font-size:13.5px;background:var(--accent-soft);color:var(--accent-ink);padding:5px 11px;border-radius:10px}
+.pill.max{background:var(--steel-soft);color:var(--steel-ink)}
 .warn{background:var(--amber-soft);color:var(--amber-ink);font-size:13.5px;padding:11px 13px;border-radius:12px;margin-top:14px}
 
 .tbl-scroll{overflow-x:auto;margin-top:8px}
@@ -285,7 +286,7 @@ summary{cursor:pointer;font-family:var(--disp);font-size:14px;font-weight:700;co
     </div>
   </div>
 
-  <p class="foot">AEM = árbol que conecta todos los nodos, sin ciclos, con el menor (o mayor) peso total. Aristas = nodos − 1. · <b>v9</b></p>
+  <p class="foot">AEM = árbol que conecta todos los nodos, sin ciclos, con el menor (o mayor) peso total. Aristas = nodos − 1. · <b>v10</b></p>
 </div>
 
 <!-- AJUSTES -->
@@ -430,7 +431,7 @@ function renderResult(){
   const r=solution;
   $("total").textContent=r?fmt(r.tot):"—";
   $("totlbl").textContent="peso total "+(r&&r.goal==="max"?"máximo":"mínimo");
-  $("total").style.color=(r&&r.goal==="max")?"#3f5f9e":"var(--pink-ink)";
+  $("total").style.color=(r&&r.goal==="max")?"var(--steel-ink)":"var(--accent-ink)";
   const warn=$("warn");warn.innerHTML="";
   if(r&&!r.connected){
     const d=document.createElement("div");d.className="warn";
@@ -492,12 +493,12 @@ function buildScene(){
     try{renderer=new THREE.WebGLRenderer({canvas,antialias:true});}
     catch(e){canvas.outerHTML="<div style='color:#9a8fc0;padding:20px;font-family:monospace'>WebGL no disponible en este dispositivo.</div>";return;}
     renderer.setPixelRatio(Math.min(devicePixelRatio,2));
-    const scene=new THREE.Scene();scene.background=new THREE.Color(0xece6f7);
+    const scene=new THREE.Scene();scene.background=new THREE.Color(0xf0f1f3);
     const cam=new THREE.PerspectiveCamera(45,1,0.1,2000);cam.position.set(0,6,46);
     const ctr=new THREE.OrbitControls(cam,renderer.domElement);ctr.enableDamping=true;ctr.dampingFactor=.08;
     scene.add(new THREE.AmbientLight(0xffffff,.95));
     const dl=new THREE.DirectionalLight(0xffffff,.55);dl.position.set(18,28,22);scene.add(dl);
-    const dl2=new THREE.DirectionalLight(0xf3b9d6,.35);dl2.position.set(-22,-8,-18);scene.add(dl2);
+    const dl2=new THREE.DirectionalLight(0xffd9d9,.3);dl2.position.set(-22,-8,-18);scene.add(dl2);
     const group=new THREE.Group();scene.add(group);
     THREEctx={renderer,scene,cam,ctr,group,mstMeshes:[]};
     const resize=()=>{const w=canvas.clientWidth||600,h=canvas.clientHeight||400;renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();};
@@ -553,22 +554,22 @@ function rebuildGraph(){
   const NODES=allNodes(),E=edges;if(NODES.length===0)return;
   const pos=layout(NODES,E);
   const isMax=solution&&solution.goal==="max";
-  const mstColor=isMax?0x8fb8ef:0xef9ac4;
+  const mstColor=isMax?0x5b6572:0xcf2b2b;
   const mstSet=new Set((solution?solution.mst:[]).map(e=>key(e.a,e.b)));
   const segPos=[];E.forEach(e=>{if(!mstSet.has(key(e.a,e.b))){segPos.push(pos[e.a].x,pos[e.a].y,pos[e.a].z,pos[e.b].x,pos[e.b].y,pos[e.b].z);}});
   if(segPos.length){const geo=new THREE.BufferGeometry();geo.setAttribute("position",new THREE.Float32BufferAttribute(segPos,3));
-    g.add(new THREE.LineSegments(geo,new THREE.LineBasicMaterial({color:0xc6bde6,transparent:true,opacity:.7})));}
+    g.add(new THREE.LineSegments(geo,new THREE.LineBasicMaterial({color:0xc2c6cc,transparent:true,opacity:.7})));}
   (solution?solution.mst:[]).forEach(e=>{const m=cylinder(pos[e.a],pos[e.b],.17,mstColor);g.add(m);ctx.mstMeshes.push(m);});
   const sphGeo=new THREE.SphereGeometry(.64,24,24);
-  const sphMat=new THREE.MeshStandardMaterial({color:0xa89be6,roughness:.55,metalness:.05,emissive:0x8a7ad0,emissiveIntensity:.1});
+  const sphMat=new THREE.MeshStandardMaterial({color:0x3a3f46,roughness:.5,metalness:.1,emissive:0x1c1f24,emissiveIntensity:.15});
   NODES.forEach(n=>{const s=new THREE.Mesh(sphGeo,sphMat);s.position.copy(pos[n]);g.add(s);
-    const lb=makeLabel(n,"#ffffff","#5b4aa0",1.9,"#d9d0ef");lb.position.copy(pos[n]).add(new THREE.Vector3(0,1.5,0));g.add(lb);});
+    const lb=makeLabel(n,"#ffffff","#2a2e34",1.9,"#d4d7db");lb.position.copy(pos[n]).add(new THREE.Vector3(0,1.5,0));g.add(lb);});
   const wg=new THREE.Group();wg.name="weights";
   E.forEach(e=>{const mid=new THREE.Vector3().addVectors(pos[e.a],pos[e.b]).multiplyScalar(.5);
     const onMst=mstSet.has(key(e.a,e.b));
-    const wbg=onMst?(isMax?"#e2ecfb":"#fde3ee"):"#eef1fb";
-    const wfg=onMst?(isMax?"#3f5f9e":"#b24a7e"):"#7684a8";
-    const wbd=onMst?(isMax?"#c9dbf3":"#f3c3da"):"#d6def0";
+    const wbg=onMst?(isMax?"#e5e8ec":"#fbe0e0"):"#eef0f2";
+    const wfg=onMst?(isMax?"#39414d":"#a11f1f"):"#6b7079";
+    const wbd=onMst?(isMax?"#cdd2d8":"#f0c4c4"):"#dde0e4";
     const lb=makeLabel(fmt(e.w),wbg,wfg,1.35,wbd);lb.position.copy(mid);wg.add(lb);});
   wg.visible=$("showW").checked;g.add(wg);
 }
