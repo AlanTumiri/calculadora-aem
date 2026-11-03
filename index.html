@@ -193,7 +193,7 @@ summary{cursor:pointer;font-family:var(--disp);font-size:14px;font-weight:700;co
           <button class="btn btn-pink" id="uploadBtn">🖼 Cargar foto</button>
         </div>
         <div class="err" id="errScan"></div>
-        <div id="scanLoading" hidden class="loading"><span class="spin"></span><span>Leyendo la imagen con Gemini…</span></div>
+        <div id="scanLoading" hidden class="loading"><span class="spin"></span><span>Leyendo la imagen… (puede tardar unos segundos)</span></div>
         <input type="file" id="photoCam" accept="image/*" capture="environment" hidden>
         <input type="file" id="photoLib" accept="image/*" hidden>
         <div class="nav"><button class="btn btn-link" id="backToMode">← Volver</button></div>
@@ -286,7 +286,7 @@ summary{cursor:pointer;font-family:var(--disp);font-size:14px;font-weight:700;co
     </div>
   </div>
 
-  <p class="foot">AEM = árbol que conecta todos los nodos, sin ciclos, con el menor (o mayor) peso total. Aristas = nodos − 1. · <b>v10</b></p>
+  <p class="foot">AEM = árbol que conecta todos los nodos, sin ciclos, con el menor (o mayor) peso total. Aristas = nodos − 1. · <b>v11</b></p>
 </div>
 
 <!-- AJUSTES -->
@@ -621,7 +621,7 @@ async function decodeImage(file){
     img.src=url;
   });
 }
-async function resizeToB64(file,maxDim=1600){
+async function resizeToB64(file,maxDim=1100){
   const src=await decodeImage(file);
   let w=src.width||src.naturalWidth, h=src.height||src.naturalHeight;
   if(!w||!h)throw new Error("tamaño inválido");
@@ -634,8 +634,13 @@ async function resizeToB64(file,maxDim=1600){
   return c.toDataURL("image/jpeg",0.9);
 }
 
-async function callGemini(model,apiKey,media,b64,prompt){
+async function callGemini(model,apiKey,media,b64,prompt,noThink){
   const url="https://generativelanguage.googleapis.com/v1beta/models/"+encodeURIComponent(model)+":generateContent";
+  const gen={temperature:0,maxOutputTokens:1024};
+  // apagar el "pensamiento" del modelo acelera mucho una tarea simple como esta
+  if(!noThink) gen.thinkingConfig={thinkingBudget:0};
+  const ctrl=new AbortController();
+  const timer=setTimeout(()=>ctrl.abort(),60000);
   let resp;
   try{
     // llave en encabezado (sirve para llaves AIza... y para las nuevas AQ...)
@@ -644,14 +649,21 @@ async function callGemini(model,apiKey,media,b64,prompt){
       headers:{"content-type":"application/json","x-goog-api-key":apiKey},
       body:JSON.stringify({
         contents:[{parts:[{text:prompt},{inline_data:{mime_type:media,data:b64}}]}],
-        generationConfig:{temperature:0}
-      })
+        generationConfig:gen
+      }),
+      signal:ctrl.signal
     });
   }catch(e){
+    clearTimeout(timer);
+    if(e&&e.name==="AbortError") return {net:true,error:"Tardó demasiado (más de 60s). Intenta de nuevo o con una foto más nítida."};
     return {net:true,error:"Sin conexión o bloqueo de red ("+(e.message||e)+")"};
   }
+  clearTimeout(timer);
   if(!resp.ok){
     let detail="";try{const j=await resp.json();detail=j.error&&j.error.message?j.error.message:JSON.stringify(j);}catch(_){try{detail=await resp.text();}catch(__){detail="";}}
+    // si el modelo no acepta thinkingConfig, reintentar sin eso una vez
+    if(resp.status===400 && !noThink && /think/i.test(detail))
+      return await callGemini(model,apiKey,media,b64,prompt,true);
     return {status:resp.status,error:"API ("+resp.status+"): "+detail};
   }
   const data=await resp.json();
